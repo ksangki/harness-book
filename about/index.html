@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="ko">
+<head><meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" /><title>책 소개 · 하네스로 일한다</title><meta name="description" content="되풀이되는 지식 업무를 에이전트에게 맡기는 구조(하네스)를 만들고 고쳐 가는 법. 책 쓰는 하네스 하나의 33개 버전 변경 이력을 따라가며 빌더·맡기는 사람·조직의 몫을 4부 11장과 도구 11개로 정리했다." /><link rel="canonical" href="https://ksangki.github.io/harness-book/about/" /><meta property="og:image" content="https://ksangki.github.io/harness-book/cover.png" /><meta property="og:title" content="책 소개 · 하네스로 일한다: 되풀이되는 지식 업무를 에이전트에게 맡기는 구조를 만들고 고쳐 가는 법" /><script>try{var t=localStorage.getItem('book-theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script><style>
+:root{--bg:#fbfaf7;--text:#1b2430;--muted:#5f6b78;--line:#e1e4e8;--accent:#b2482f;--panel:#f1f3f5;--code:#eef1f4}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#111a24;--text:#e8ecf0;--muted:#9aa6b2;--line:#2c3a4a;--accent:#ec8f78;--panel:#18232f;--code:#1c2835}}
+:root[data-theme="dark"]{--bg:#111a24;--text:#e8ecf0;--muted:#9aa6b2;--line:#2c3a4a;--accent:#ec8f78;--panel:#18232f;--code:#1c2835}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--text);margin:0 auto;max-width:820px;padding:24px 16px 80px;
+ font-family:'Pretendard','Apple SD Gothic Neo','Noto Sans KR',sans-serif;font-size:17px;line-height:1.85;word-break:keep-all;overflow-wrap:anywhere}
+h1,h2,h3{line-height:1.35;text-wrap:balance}
+h1{font-size:1.9rem;margin-top:3.2rem;border-bottom:2px solid var(--accent);padding-bottom:.4rem}
+h2{font-size:1.35rem;margin-top:2.4rem} h3{font-size:1.1rem}
+a{color:var(--accent)} blockquote{margin:1.2rem 0;padding:.6rem 1rem;border-left:4px solid var(--accent);background:var(--panel);color:var(--text)}
+.tbl{overflow-x:auto;margin:1.6rem 0 .4rem;border:1px solid var(--line);border-radius:10px}
+table{border-collapse:collapse;width:100%;font-size:.9rem;line-height:1.6}
+th,td{border-bottom:1px solid var(--line);padding:.55rem .75rem;vertical-align:top;text-align:left}
+th{background:var(--panel);font-weight:700;white-space:nowrap} tbody tr:nth-child(even) td{background:color-mix(in srgb,var(--panel) 45%,transparent)}
+tbody tr:last-child td{border-bottom:0}
+th,td{overflow-wrap:break-word} td{min-width:6.5em}
+p.tcap{color:var(--muted);font-size:.88rem;text-align:center;margin:.3rem 0 1.8rem} p.tcap b,figcaption b{color:var(--accent)}
+img,svg{max-width:100%;height:auto} figure{margin:2rem 0;text-align:center}
+figure img{display:block;margin:0 auto;border-radius:10px;border:1px solid var(--line);background:#fbf7f2}
+figcaption{color:var(--muted);font-size:.88rem;margin-top:.6rem}
+code{background:var(--code);padding:.1em .3em;border-radius:4px} pre{background:var(--code);padding:1rem;overflow-x:auto}
+hr{border:0;border-top:1px solid var(--line);margin:2.4rem 0}
+.cover-hero{text-align:center;margin:8px 0 32px} .cover-hero img{max-width:320px;width:70%;border-radius:10px;box-shadow:0 12px 32px rgba(0,0,0,.25)}
+.dl{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin:16px 0 8px;font-size:.95rem}
+.dl a{border:1px solid var(--accent);padding:.35rem .9rem;border-radius:999px;text-decoration:none}
+.hero-info{text-align:center} .hero-title{font-size:1.7rem;font-weight:800;line-height:1.3;margin:18px 0 4px} .hero-sub{color:var(--muted);margin:0 0 6px;font-size:1.02rem}
+.hero-meta{color:var(--muted);font-size:.88rem;margin:0 0 10px} .hero-note{font-size:.9rem;margin:0 0 6px}
+@media (min-width:760px){.cover-hero{display:grid;grid-template-columns:260px 1fr;gap:32px;align-items:center;text-align:left}.cover-hero img{width:100%}.hero-info{text-align:left}.hero-info .dl{justify-content:flex-start}.hero-title{margin-top:0}}
+.paths{margin:14px 0 4px} .paths-h{font-size:.85rem;color:var(--muted);margin:0 0 6px;font-weight:700}
+.path-tabs{display:flex;flex-wrap:wrap;gap:8px} details.path{flex:1 1 100%} details.path>summary{cursor:pointer;display:inline-block;border:1px solid var(--line);background:var(--panel);border-radius:8px;padding:.3rem .8rem;font-size:.92rem;list-style:none}
+details.path[open]>summary{border-color:var(--accent);color:var(--accent)} details.path ol{text-align:left;margin:.5rem 0 .2rem;padding-left:1.4rem;font-size:.92rem;line-height:1.6}
+details.changelog{margin-top:10px;font-size:.88rem;color:var(--muted)} details.changelog summary{cursor:pointer} details.changelog ul{margin:.4rem 0;padding-left:1.2rem;line-height:1.6}
+details.toc-part>summary{cursor:pointer} details.toc-part>ul{margin-top:.2rem}
+.web-video{margin:0 0 32px} .web-video video{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:10px;background:#000}
+</style><style>.about-cover{float:right;width:150px;margin:0 0 16px 20px;border-radius:8px;box-shadow:0 8px 20px rgba(0,0,0,.2)}@media (max-width:560px){.about-cover{float:none;display:block;margin:0 auto 16px}}h1{margin-top:1rem}</style></head>
+<body>
+<p class="dl" style="justify-content:flex-start"><a href="../">웹에서 읽기</a><a href="../epub/하네스로-일한다-v1.0.0.epub">EPUB 내려받기</a><a href="../presentation/">발표자료</a></p><img class="about-cover" src="../cover.png" alt="「하네스로 일한다」 표지. 짙은 자줏빛 밤 사무실 위쪽에 크림색 큰 제목과 부제, 저자 김상기가 있다. 아래에는 뒷모습의 한 사람이 벽 보드에 카드들을 실로 이어 붙이고 있고, 여러 갈래의 카드가 단계마다 집게로 묶이며 오른쪽 한 줄로 모인다. 앞쪽 책상에는 스탠드 불빛과 모니터 두 대가 있다." />
+<h1 id="하네스로-일한다">하네스로 일한다</h1>
+<p>되풀이되는 지식 업무를 에이전트에게 맡기는 구조를 만들고 고쳐 가는
+법</p>
+<blockquote>
+<p>같은 일을 다음 달에도, 다른 사람 손에서도 같은 결과로 맡기려면 지시문
+한 번이 아니라 구조가 필요하다. 이 책은 그 구조, 곧 하네스를 만들고
+쓰면서 고쳐 가는 법을 책 쓰는 하네스 하나의 변경 이력으로 보여 준다.</p>
+</blockquote>
+<ul>
+<li><strong>저자:</strong> 김상기</li>
+<li><strong>버전:</strong> v1.0.0</li>
+<li><strong>발행일:</strong> 2026-12-12</li>
+<li><strong>언어:</strong> 한국어 (ko)</li>
+<li><strong>분량:</strong> 4부 11장 + 서문·맺음말·부록 3개 / 본문 약
+11만 자(공백 제외)</li>
+<li><strong>라이선스:</strong> CC BY-NC-SA 4.0</li>
+</ul>
+<h2 id="이-책은-무엇인가">이 책은 무엇인가</h2>
+<p>에이전트 도구로 보고서나 문서 초안을 한 번 받아 보는 일은 이제 낯설지
+않다. 어려운 것은 그다음이다. 같은 일을 다음 달에 다시 맡기면 말투와
+쓰지 말라고 했던 표현, 숫자를 맞춰 보는 순서를 처음부터 다시 설명해야
+하고, 이번에 누가 무엇을 확인했는지 남아 있지 않으니 결과에 이름을
+걸기도 어렵다. 이 책은 에이전트와 절차 문서(스킬), 검수, 산출물 점검을
+묶어 한 종류의 일을 되풀이해 맡기는 구조를 <strong>하네스</strong>라고
+부르고, 그것을 어떻게 만들고 어떻게 고쳐 가는지를 다룬다.</p>
+<p>사례는 책을 쓰는 하네스 하나다. 원작자 Toby Lee의 공개
+저장소(tobyilee/book-writer, MIT)에서 시작해 저자의
+fork(ksangki/book-writer)까지, 2026-12-12 기준 33개 버전(원작자 18, 저자
+15)의 변경 이력을 따라간다. 변경 이력의 행마다 왜 바꿨는지를 적는 사유
+칸이 있어서, 어떤 실패가 있었고 그 실패가 어떤 규칙과 도구가 되었는지가
+날짜와 함께 남아 있다. 이 책은 완성된 모양보다 그 순서를 보여 주려
+한다.</p>
+<p>원작자의 작업과 저자의 작업은 버전 번호로 나눠 적었다. 장르 프로필,
+사실 검수, 소설 연속성 추적, 운영자 학습 루프, v2.0.0 재설계는 원작자의
+설계이고, 그림·표, 교정 패스, 웹판과 발표자료, 자율 모드, 저자 용어
+목록, 산출물 점검표, 외부 모델 다듬기는 fork 이후 저자가 더한 것이다.
+근거에서 온 문장과 이 책이 끌어낸 판단(「이 책의 추론」), 권하는
+방식(「이 책의 제안」)도 문장 단위로 구분했다. 이 책 역시 같은 하네스로
+만들었다.</p>
+<h2 id="누구를-위한-책인가">누구를 위한 책인가</h2>
+<ul>
+<li><strong>하네스를 만드는 사람(빌더).</strong> 개발자일 수도 있고 AX
+담당이나 자동화를 맡은 실무자일 수도 있다. 역할을 나눌지, 규칙을 글로
+둘지 검사로 만들지, 검수를 어디에 둘지, 모델이 바뀌면 무엇을 덜어 낼지를
+정해야 하는 사람이다.</li>
+<li><strong>결과물에 이름을 거는 사람(맡기는 사람).</strong> 팀 리더나
+기획자, 저자가 여기 든다. 브리프와 계획 승인과 공개 결정을 쥐고,
+맡길수록 닳는 판단력을 지킬 자리를 찾는 사람이다.</li>
+<li><strong>조직의 보안·법무·IT.</strong> 외부 모델로 문장을 보낼 기준과
+하네스를 고칠 권한을 정해야 하는 사람이다.</li>
+</ul>
+<p>에이전트 도구로 초안을 받아 보긴 했지만 같은 일을 다시 맡길 때마다
+처음부터 설명하고, "하네스"라는 말을 코딩 이야기로만 알던 사람을 전제로
+썼다. Claude Code 같은 에이전트 도구를 한 번쯤 써 본 정도면 읽을 수
+있고, 장마다 처음 나오는 개발 용어에는 한 줄 풀이를 달았다. 읽는 길은 두
+갈래다. 빌더는 1장부터 8장까지 읽고 11장으로, 맡기는 사람은 1·2장 뒤에
+9·10·11장, 그다음 5·7장을 읽기를 권한다.</p>
+<h2 id="무엇을-얻게-되는가">무엇을 얻게 되는가</h2>
+<ul>
+<li>자기 업무 하나를 골라 하네스가 필요한 일인지 판정하는 기준</li>
+<li>역할·파일 흐름·기계 점검·판단 검수·사람이 멈추는 자리를 배치한
+하네스 초안을 그리는 법</li>
+<li>같은 실수가 두 번 나왔을 때 지시문을 더하는 대신 셀 수 있는 규칙을
+검사로 바꾸는 판단</li>
+<li>사람 수 대신 외부 기준과 새 눈으로 검수를 늘리는 자리</li>
+<li>외부 모델이 다듬은 문장의 뜻이 바뀌었는지 다시 대조하는 법과 보내기
+전에 정해 둘 것</li>
+<li>맡기는 사람이 브리프 한 장과 한 달 한 번의 직접 읽기로 판단력을
+지키는 자리</li>
+<li>장마다 하나씩, 다음 주에 바로 쓸 수 있는 도구
+11개(판정표·흐름표·점검표·기록 양식 등)</li>
+</ul>
+<h2 id="차례">차례</h2>
+<p><strong>서문.</strong> 같은 일을 두 번째 맡기는 날을 위한 책</p>
+<p><strong>1부. 하네스라는 구조</strong></p>
+<ol type="1">
+<li><strong>같은 일을 두 번 맡기려면 프롬프트가 아니라 구조가
+필요하다.</strong> 하네스를 정의하고
+프롬프트·워크플로·파이프라인·프레임워크와 가른 뒤, 다섯 부품과 사람의
+자리를 그린다. (도구: 하네스 후보 업무 판정표)</li>
+<li><strong>하네스의 일은 브리프 한 장에서 시작해 파일을 따라
+흐른다.</strong> 책 한 권이 하네스를 지나가는 길을 따라가며 대화 대신
+파일에 남기는 이유와 파일 흐름이 끊기는 곳을 본다. (도구: 산출물
+흐름표)</li>
+</ol>
+<p><strong>2부. 만드는 사람의 설계</strong></p>
+<ol start="3" type="1">
+<li><strong>에이전트는 하나로 시작하고 일이 갈라질 때 나눈다.</strong>
+멀티 에이전트를 둘러싼 논쟁을 세 가지 물음으로 가르고, 이 하네스가 나눈
+곳과 붙인 곳을 본다. (도구: 역할 분담표)</li>
+<li><strong>같은 실수가 두 번 나오면 지시문 대신 검사를 하나
+더한다.</strong> 지시 파일의 규칙이 지켜지지 않는 이유와, 셀 수 있는
+것을 기계에 맡기고 강제 목록을 작게 두는 법을 다룬다. (도구: 강제 여부
+판정표)</li>
+<li><strong>검수는 사람 수가 아니라 외부 기준과 새 눈으로
+늘린다.</strong> 작성 맥락을 모르는 검수자를 세우는 이유, 주장을 원문에
+대 보는 법, 검수를 덜어 낸 버전을 본다. (도구: 검수 위치 점검표)</li>
+</ol>
+<p><strong>3부. 쓰면서 고치는 하네스</strong></p>
+<ol start="6" type="1">
+<li><strong>실패 한 번이 규칙 한 줄이 되고, 규칙이 도구가 된다.</strong>
+사유 칸이 있는 변경 이력으로 원작자와 저자의 버전이 자란 순서를
+따라간다. (도구: 변경 이력 양식)</li>
+<li><strong>외부 모델이 다듬은 문장은 뜻이 바뀌었는지 다시
+대조한다.</strong> 다듬기가 주장을 옮기는 여섯 가지 방식과 기계 대조가
+잡는 것과 놓치는 것을 다룬다. (도구: 외부 전송 허락 기록)</li>
+<li><strong>모델이 바뀌면 하네스에서 덜어 낼 것부터 찾는다.</strong>
+원작자가 v2.0.0에서 덜어 낸 지시문, 외부 도구가 끊길 때의 대체 경로,
+하네스의 은퇴 계획을 다룬다. (도구: 규칙 재심 점검표)</li>
+</ol>
+<p><strong>4부. 맡기는 사람의 몫</strong></p>
+<ol start="9" type="1">
+<li><strong>맡기는 사람은 브리프와 승인과 공개 결정을 쥐고
+있다.</strong> 그림 14점이 빠진 채 공개된 책에서 출발해 브리프·계획
+승인·공개 결정과 자율 모드가 멈추는 곳을 정리한다. (도구: 하네스 브리프
+양식)</li>
+<li><strong>맡길수록 직접 읽는 자리를 정해 두어야 판단력이 닳지
+않는다.</strong> 원작자가 설계한 운영자 학습 루프와, 직접 읽을 곳을
+로그가 고르는 방식을 다룬다. (도구: 직접 읽기 표적 기록)</li>
+<li><strong>하네스를 팀에 들일 때는 누가 고칠 수 있는지부터
+정한다.</strong> 고칠 권한과 반영 절차, 설정 파일과 공개 위생, 조직이
+정할 것을 빌더·맡기는 사람·조직의 몫으로 묶는다. (도구: 하네스 도입
+질문표)</li>
+</ol>
+<p><strong>맺음말.</strong> 사유 칸에 남길 다음 한 줄</p>
+<p><strong>부록</strong></p>
+<ul>
+<li>부록 A. 빌더·맡기는 사람의 한 달 작성 시간 계산표 (이 책의
+계산)</li>
+<li>부록 B. 책 말고 다른 반복 업무로 옮기면: 업무별 옮김표 (「이 책의
+제안」)</li>
+<li>부록 C. 이 책이 근거로 쓴 하네스 버전 대응표</li>
+</ul>
+<h2 id="저자-소개">저자 소개</h2>
+<p><strong>김상기.</strong> DevRel을 했고 지금은 AX를 한다. 데브챗
+커뮤니티 출신 일곱 명이 함께 쓴 『코드 너머, 회사보다 오래 남을
+개발자』(한빛미디어, 2025)의 공저자 가운데 한 사람이다. 2026년 4월
+말부터 공개 책 저술 하네스(book-writer) 위에서 에이전트들과 함께 여러
+권을 써 왔고, 이 책은 그 하네스를 다룬다. 이 책은 2026년 12월에
+만들었다.</p>
+<p>약 20년 동안 소프트웨어 개발, 프로세스 개선, 품질 보증 분야에서
+일했다. 소프트웨어 공학을 전공한 뒤 제품과 프로세스의 품질을 높이는 여러
+역할을 맡았고, 2021년부터는 개발자 커뮤니티 플랫폼을 운영하며 개발자
+생태계를 넓히고 AI 같은 새 기술을 조직에 들이는 일을 해 왔다. 관심사는
+개발 문화, 퍼스널 브랜딩, 소프트 스킬, 그리고 개발자의 긴 경력
+성장이다.</p>
+<h2 id="제작에-대하여">제작에 대하여</h2>
+<p>하네스의 원작자는 Toby Lee다. 원작 저장소 tobyilee/book-writer(MIT)의
+v0.1.0(2026-04-17)부터 v2.0.0(2026-09-26)까지가 원작자의 작업이고,
+2026-08-29 수정 2건과 v2.1.0부터 v2.4.7까지는 저자가
+fork(ksangki/book-writer)에서 더한 작업이다. 이 책은 그 하네스 v2.4.7로
+만들었다. 리서치와 계획, 계획 검토, 저술, 사실 검수, 통합 편집은
+하네스의 에이전트들이 맡았고, 저자는 주제와 제목, 원작자 표기 방식을
+정하고 계획을 승인했다. 본문의 그림 12점은 에이전트가 스크립트로 그린
+도식이고, 장마다 실린 삽화 11점은 Genspark 이미지 생성
+기능(gpt-image-2.5 모델)으로 그린 상상 장면이다.</p>
+<h2 id="책-정보">책 정보</h2>
+<ul>
+<li>파일: <code>하네스로-일한다-v1.0.0.epub</code></li>
+<li>형식: EPUB 3 (ko)</li>
+<li>표준 검증: epubcheck 통과</li>
+<li>라이선스: CC BY-NC-SA 4.0</li>
+</ul>
+
+<p class="dl" style="justify-content:flex-start"><a href="../">웹에서 읽기</a><a href="../epub/하네스로-일한다-v1.0.0.epub">EPUB 내려받기</a><a href="../presentation/">발표자료</a></p>
+</body></html>
